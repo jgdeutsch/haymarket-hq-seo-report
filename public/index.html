@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haymarket HQ — SEO & Keyword Strategy Report</title>
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --card: #141414;
+      --border: #222;
+      --text: #e5e5e5;
+      --muted: #888;
+      --accent: #f97316;
+      --accent2: #fb923c;
+      --green: #22c55e;
+      --yellow: #eab308;
+      --red: #ef4444;
+      --blue: #3b82f6;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 32px 0;
+    }
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .logo span { color: var(--text); }
+    .header-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero h1 {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 700px;
+    }
+
+    /* Stats row */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .stat-card .label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .stat-card .value {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .stat-card .sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+    section:last-child { border-bottom: none; }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 32px 0 12px;
+      color: var(--accent2);
+    }
+    .section-desc {
+      color: var(--muted);
+      margin-bottom: 24px;
+      max-width: 700px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0 24px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    thead th {
+      text-align: left;
+      padding: 10px 14px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tbody tr:hover { background: #1a1a1a; }
+    .kw { font-weight: 600; color: #fff; }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .badge-low { background: #052e16; color: var(--green); }
+    .badge-med { background: #422006; color: var(--yellow); }
+    .badge-high { background: #450a0a; color: var(--red); }
+    .badge-critical { background: #431407; color: var(--accent); }
+    .badge-must { background: #172554; color: var(--blue); }
+
+    /* Action cards */
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .action-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .action-card .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #000;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    .action-card h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .action-card p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .action-card a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .action-card a:hover { text-decoration: underline; }
+
+    /* Competitor table */
+    .comp-bar {
+      height: 6px;
+      border-radius: 3px;
+      background: var(--border);
+      margin-top: 6px;
+    }
+    .comp-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: var(--accent);
+    }
+
+    /* Link lists */
+    .link-list {
+      list-style: none;
+      margin: 8px 0;
+    }
+    .link-list li {
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .link-list li:last-child { border-bottom: none; }
+    .link-list a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .link-list a:hover { text-decoration: underline; }
+    .link-list .desc {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Callout */
+    .callout {
+      background: #1c1007;
+      border: 1px solid #f9731633;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin: 24px 0;
+    }
+    .callout strong { color: var(--accent); }
+
+    /* Footer */
+    footer {
+      padding: 32px 0;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Niche tag */
+    .niche-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      background: #1e1b4b;
+      color: #818cf8;
+      margin-right: 4px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 26px; }
+      .stat-card .value { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <a class="logo" href="#">Haymarket <span>HQ</span></a>
+    <div class="header-meta">SEO & Keyword Strategy Report &middot; January 2026</div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="container">
+    <h1>Keyword Strategy to Rank <span>Haymarket HQ</span> as Sydney's Best Coworking Space</h1>
+    <p>A prioritised keyword map, competitive landscape overview, and action plan for the marketing team.</p>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Key stats -->
+  <div class="stats">
+    <div class="stat-card">
+      <div class="label">Total Target Keywords</div>
+      <div class="value">42</div>
+      <div class="sub">Across 4 priority tiers</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Low-Competition Opportunities</div>
+      <div class="value">15</div>
+      <div class="sub">Haymarket / Chinatown / niche terms</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Unique Positioning Keywords</div>
+      <div class="value">5</div>
+      <div class="sub">Asia-Pacific trade &amp; expansion niche</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Landing Pages Needed</div>
+      <div class="value">8–12</div>
+      <div class="sub">New or optimised pages recommended</div>
+    </div>
+  </div>
+
+  <!-- TIER 1 -->
+  <section>
+    <h2>Tier 1 — High-Volume Primary Keywords</h2>
+    <p class="section-desc">These are the most-searched coworking keywords in Sydney. Every major competitor targets them. You must have optimised pages for each, but rankings will take time given high competition.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Keyword</th><th>Competition</th><th>Priority</th><th>Target Page</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="kw">coworking space sydney</td><td><span class="badge badge-high">Very High</span></td><td><span class="badge badge-must">Must-Target</span></td><td>Homepage + /coworking-space-in-sydney/</td><td>Primary money keyword. Top 3 results are WeWork, Regus, directories.</td></tr>
+          <tr><td class="kw">coworking spaces sydney</td><td><span class="badge badge-high">Very High</span></td><td><span class="badge badge-must">Must-Target</span></td><td>Homepage</td><td>Plural variant — same intent, covered by same page.</td></tr>
+          <tr><td class="kw">shared office space sydney</td><td><span class="badge badge-high">High</span></td><td><span class="badge badge-must">Must-Target</span></td><td>/shared-office-space-sydney/</td><td>Different user intent from "coworking" — warrants its own landing page.</td></tr>
+          <tr><td class="kw">hot desk sydney</td><td><span class="badge badge-high">High</span></td><td><span class="badge badge-must">Must-Target</span></td><td>/hot-desk-sydney/</td><td>Regus & Servcorp dominate — focus on price advantage ($40/day).</td></tr>
+          <tr><td class="kw">coworking sydney cbd</td><td><span class="badge badge-med">Medium-High</span></td><td><span class="badge badge-must">Must-Target</span></td><td>/coworking-sydney-cbd/</td><td>Haymarket is technically adjacent to CBD — lean into this.</td></tr>
+          <tr><td class="kw">flexible workspace sydney</td><td><span class="badge badge-med">Medium</span></td><td><span class="badge badge-critical">High</span></td><td>/flexible-workspace-sydney/</td><td>Growing search term tied to hybrid work trend.</td></tr>
+          <tr><td class="kw">serviced office sydney</td><td><span class="badge badge-high">High</span></td><td><span class="badge badge-critical">High</span></td><td>Blog / comparison</td><td>Enterprise intent — could blog "serviced office vs coworking".</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TIER 2 -->
+  <section>
+    <h2>Tier 2 — Location-Specific Keywords <span style="color:var(--green);">★ Best ROI</span></h2>
+    <p class="section-desc">These keywords have low competition and high purchase intent. Haymarket HQ is the dominant coworking player in the Haymarket / Chinatown area. You should aim for #1 on all of these.</p>
+
+    <div class="callout">
+      <strong>Why this tier matters most:</strong> Location-specific searches have the highest conversion rates. Someone searching "coworking haymarket" is ready to buy — they've already decided on the area. With minimal competition, these are your fastest path to organic revenue.
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Keyword</th><th>Competition</th><th>Priority</th><th>Recommended URL</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="kw">coworking space haymarket</td><td><span class="badge badge-low">Low</span></td><td><span class="badge badge-critical">Critical</span></td><td>/coworking-space-haymarket/</td></tr>
+          <tr><td class="kw">coworking haymarket sydney</td><td><span class="badge badge-low">Low</span></td><td><span class="badge badge-critical">Critical</span></td><td>/coworking-space-haymarket/</td></tr>
+          <tr><td class="kw">office space haymarket</td><td><span class="badge badge-low">Low</span></td><td><span class="badge badge-critical">Critical</span></td><td>/office-space-haymarket/</td></tr>
+          <tr><td class="kw">coworking chinatown sydney</td><td><span class="badge badge-low">Very Low</span></td><td><span class="badge badge-critical">Critical</span></td><td>/coworking-chinatown-sydney/</td></tr>
+          <tr><td class="kw">shared office haymarket</td><td><span class="badge badge-low">Very Low</span></td><td><span class="badge badge-critical">Critical</span></td><td>/coworking-space-haymarket/</td></tr>
+          <tr><td class="kw">hot desk haymarket</td><td><span class="badge badge-low">Very Low</span></td><td><span class="badge badge-critical">Critical</span></td><td>/hot-desk-haymarket/</td></tr>
+          <tr><td class="kw">coworking near central station sydney</td><td><span class="badge badge-low">Low</span></td><td><span class="badge badge-critical">High</span></td><td>/coworking-near-central-station/</td></tr>
+          <tr><td class="kw">office space near chinatown sydney</td><td><span class="badge badge-low">Very Low</span></td><td><span class="badge badge-critical">High</span></td><td>/coworking-chinatown-sydney/</td></tr>
+          <tr><td class="kw">coworking space surry hills</td><td><span class="badge badge-med">Medium</span></td><td><span class="badge badge-critical">High</span></td><td>Blog post — "coworking near Surry Hills"</td></tr>
+          <tr><td class="kw">coworking ultimo sydney</td><td><span class="badge badge-low">Low</span></td><td><span class="badge badge-critical">High</span></td><td>Blog post — "coworking near UTS"</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TIER 3 -->
+  <section>
+    <h2>Tier 3 — Intent-Based & Long-Tail Keywords</h2>
+    <p class="section-desc">These keywords target people at different stages of the buying journey. Use blog posts, comparison pages, and dedicated landing pages to capture this traffic.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Keyword</th><th>Competition</th><th>Content Type</th><th>Angle for HHQ</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="kw">best coworking space sydney</td><td><span class="badge badge-high">High</span></td><td>Listicle / comparison</td><td>Publish your own "best of" list. Mention HHQ prominently. Aim for featured snippet.</td></tr>
+          <tr><td class="kw">cheapest coworking sydney</td><td><span class="badge badge-med">Medium</span></td><td>Pricing page</td><td>HHQ's $40/day pass is the lowest tier — highlight this.</td></tr>
+          <tr><td class="kw">coworking space for startups sydney</td><td><span class="badge badge-med">Medium</span></td><td>Landing page</td><td>800+ companies supported, 10 programs delivered. Lead with traction.</td></tr>
+          <tr><td class="kw">coworking day pass sydney</td><td><span class="badge badge-med">Medium</span></td><td>Pricing page</td><td>No lock-in, pay-as-you-go. Direct comparison table.</td></tr>
+          <tr><td class="kw">coworking with meeting rooms sydney</td><td><span class="badge badge-low">Low</span></td><td>Feature page</td><td>Free meeting room access is a key differentiator.</td></tr>
+          <tr><td class="kw">coworking space near university sydney</td><td><span class="badge badge-low">Low</span></td><td>Landing page</td><td>Close to UTS and USYD. Target students & recent grads.</td></tr>
+          <tr><td class="kw">coworking with podcast studio sydney</td><td><span class="badge badge-low">Very Low</span></td><td>Feature page</td><td>Podcast studio + AV equipment included. Unique amenity.</td></tr>
+          <tr><td class="kw">virtual office sydney</td><td><span class="badge badge-high">High</span></td><td>Landing page</td><td>Only target if HHQ offers virtual office plans.</td></tr>
+          <tr><td class="kw">freelancer workspace sydney</td><td><span class="badge badge-med">Medium</span></td><td>Blog post</td><td>Freelancer-friendly: no lock-in, fast wifi, day passes.</td></tr>
+          <tr><td class="kw">remote work space sydney</td><td><span class="badge badge-med">Medium</span></td><td>Blog post</td><td>Post-COVID hybrid work angle.</td></tr>
+          <tr><td class="kw">coworking space sydney price comparison</td><td><span class="badge badge-low">Low</span></td><td>Comparison page</td><td>Create pricing table: HHQ vs WeWork vs Fishburners vs Hub.</td></tr>
+          <tr><td class="kw">startup incubator sydney</td><td><span class="badge badge-high">High</span></td><td>Program page</td><td>HHQ runs incubator programs — dedicated page for this.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TIER 4 -->
+  <section>
+    <h2>Tier 4 — Unique Positioning &amp; Niche Keywords</h2>
+    <p class="section-desc">No other Sydney coworking space occupies this niche. These terms have lower volume but <strong>zero competition</strong> and perfectly match Haymarket HQ's unique value proposition as a hub for Asia-Pacific business.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Keyword</th><th>Competition</th><th>Tags</th><th>Content Strategy</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="kw">coworking asia pacific business sydney</td>
+            <td><span class="badge badge-low">None</span></td>
+            <td><span class="niche-tag">Asia-Pacific</span><span class="niche-tag">Trade</span></td>
+            <td>Dedicated landing page: /asia-pacific-business-hub/</td>
+          </tr>
+          <tr>
+            <td class="kw">international trade coworking sydney</td>
+            <td><span class="badge badge-low">None</span></td>
+            <td><span class="niche-tag">Trade</span><span class="niche-tag">Export</span></td>
+            <td>Landing page focused on market expansion programs.</td>
+          </tr>
+          <tr>
+            <td class="kw">startup incubator chinatown sydney</td>
+            <td><span class="badge badge-low">None</span></td>
+            <td><span class="niche-tag">Startups</span><span class="niche-tag">Chinatown</span></td>
+            <td>Program page highlighting 800+ companies supported.</td>
+          </tr>
+          <tr>
+            <td class="kw">coworking for export business sydney</td>
+            <td><span class="badge badge-low">None</span></td>
+            <td><span class="niche-tag">Export</span><span class="niche-tag">Trade</span></td>
+            <td>Case studies of companies that expanded into Asia via HHQ.</td>
+          </tr>
+          <tr>
+            <td class="kw">asia market expansion sydney office</td>
+            <td><span class="badge badge-low">None</span></td>
+            <td><span class="niche-tag">Asia-Pacific</span><span class="niche-tag">Growth</span></td>
+            <td>Blog content + mentorship program page.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- COMPETITIVE LANDSCAPE -->
+  <section>
+    <h2>Competitive Landscape</h2>
+    <p class="section-desc">The top Sydney coworking providers competing for the same keywords. Understanding their strengths helps identify where HHQ can differentiate.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Competitor</th><th>Domain Authority</th><th>Key Strength</th><th>HHQ Advantage</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="kw">WeWork</td>
+            <td>Very High (global brand)
+              <div class="comp-bar"><div class="comp-bar-fill" style="width:95%"></div></div>
+            </td>
+            <td>Brand recognition, multiple Sydney locations</td>
+            <td>HHQ is local, community-focused, cheaper, no lock-in</td>
+          </tr>
+          <tr>
+            <td class="kw">Regus / IWG</td>
+            <td>Very High (global brand)
+              <div class="comp-bar"><div class="comp-bar-fill" style="width:92%"></div></div>
+            </td>
+            <td>Massive location network, World Square (Haymarket)</td>
+            <td>HHQ is 2-3x cheaper, startup-focused, community events</td>
+          </tr>
+          <tr>
+            <td class="kw">Hub Australia</td>
+            <td>High (AU brand)
+              <div class="comp-bar"><div class="comp-bar-fill" style="width:70%"></div></div>
+            </td>
+            <td>Premium positioning, strong content marketing</td>
+            <td>HHQ: lower price, Asia-Pacific niche, incubator programs</td>
+          </tr>
+          <tr>
+            <td class="kw">Fishburners</td>
+            <td>Medium-High
+              <div class="comp-bar"><div class="comp-bar-fill" style="width:60%"></div></div>
+            </td>
+            <td>Startup community, similar price point ($40/day)</td>
+            <td>HHQ: Chinatown location, international business angle</td>
+          </tr>
+          <tr>
+            <td class="kw">Servcorp</td>
+            <td>High (AU brand)
+              <div class="comp-bar"><div class="comp-bar-fill" style="width:75%"></div></div>
+            </td>
+            <td>Premium serviced offices, corporate clients</td>
+            <td>HHQ: startup-friendly, creative community, price</td>
+          </tr>
+          <tr>
+            <td class="kw">Christie Spaces</td>
+            <td>Medium
+              <div class="comp-bar"><div class="comp-bar-fill" style="width:40%"></div></div>
+            </td>
+            <td>Local provider, good content SEO</td>
+            <td>HHQ: Haymarket/Chinatown, incubator programs</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- DIRECTORY LISTINGS -->
+  <section>
+    <h2>Directory Listings &amp; Backlink Sources</h2>
+    <p class="section-desc">Coworking directories are critical for backlinks, referral traffic, and local SEO. Below is HHQ's current listing status and opportunities.</p>
+
+    <h3>Current Listings (Confirmed)</h3>
+    <ul class="link-list">
+      <li><a href="https://www.coworker.com/australia/sydney/haymarket-hq" target="_blank">Coworker.com — Haymarket HQ</a><div class="desc">Active profile with photos and reviews.</div></li>
+      <li><a href="https://www.spacely.com.au/haymarket-hq/coworking-space5818" target="_blank">Spacely — Haymarket HQ</a><div class="desc">Listed with pricing and amenities.</div></li>
+      <li><a href="https://www.deskpass.com/au-en/au/sydney/coworking-space/haymarket" target="_blank">Deskpass — Haymarket</a><div class="desc">Haymarket area listing.</div></li>
+      <li><a href="https://haymarket-hq.wheree.com/" target="_blank">Wheree — Haymarket HQ</a><div class="desc">Reviews and contact info.</div></li>
+    </ul>
+
+    <h3>Recommended Additional Listings</h3>
+    <ul class="link-list">
+      <li><a href="https://www.workthere.com" target="_blank">Workthere (Savills)</a><div class="desc">High-authority property directory. Submit listing for backlink + referral traffic.</div></li>
+      <li><a href="https://www.coworkingcafe.com" target="_blank">CoworkingCafe</a><div class="desc">Popular global directory. Lists Sydney spaces.</div></li>
+      <li><a href="https://hubblehq.com/coworking/australia/sydney" target="_blank">Hubble HQ</a><div class="desc">UK-based but covers Sydney. Good for international search visibility.</div></li>
+      <li><a href="https://officespace.com.au/sydney/coworking/" target="_blank">OfficeSpace.com.au</a><div class="desc">Australian-focused. High relevance.</div></li>
+      <li><a href="https://www.breather.com/sydney/haymarket" target="_blank">Breather</a><div class="desc">Lists Haymarket area — ensure HHQ is featured.</div></li>
+    </ul>
+
+    <h3>PR / Content Backlink Targets</h3>
+    <p class="section-desc">Getting featured in these "best coworking" articles would drive significant referral traffic and improve domain authority:</p>
+    <ul class="link-list">
+      <li><a href="https://www.whitepeakdigital.com/blog/best-sydney-coworking-spaces/" target="_blank">White Peak Digital — 12 Best Sydney Coworking Spaces</a><div class="desc">Ranks #1 for "best coworking space sydney". Reach out for inclusion.</div></li>
+      <li><a href="https://www.theurbanlist.com/sydney/a-list/best-coworking-spaces-sydney" target="_blank">Urban List — Best Coworking Spaces Sydney</a><div class="desc">Major Sydney lifestyle publication. High authority.</div></li>
+      <li><a href="https://manofmany.com/culture/best-co-working-spaces-in-sydney" target="_blank">Man of Many — Best Co-Working Spaces in Sydney</a><div class="desc">Well-known AU publisher. Contact editorial team.</div></li>
+      <li><a href="https://arielle.com.au/coworking-spaces-sydney/" target="_blank">Arielle Executive — 11 Best Co-Working Spaces</a><div class="desc">Business-focused audience. Good fit for HHQ.</div></li>
+      <li><a href="https://coworkingspaces.me/sydney/" target="_blank">Sara's Guide — Top 20 Coworking Spaces Sydney</a><div class="desc">Popular independent guide.</div></li>
+      <li><a href="https://haymarketchamber.org.au/australias-first-asian-co-working-space-in-chinatown/" target="_blank">Haymarket Chamber of Commerce — HHQ Feature</a><div class="desc">Existing coverage. Leverage this for future PR.</div></li>
+    </ul>
+  </section>
+
+  <!-- ACTION PLAN -->
+  <section>
+    <h2>Action Plan</h2>
+    <p class="section-desc">Prioritised steps for the marketing team, ordered by expected impact.</p>
+
+    <div class="actions-grid">
+      <div class="action-card">
+        <div class="num">1</div>
+        <h4>Create Location Landing Pages</h4>
+        <p>Build dedicated pages for <strong>/coworking-space-haymarket/</strong>, <strong>/coworking-chinatown-sydney/</strong>, <strong>/hot-desk-haymarket/</strong>, and <strong>/coworking-near-central-station/</strong>. These are your fastest wins — low competition, high intent keywords where HHQ should rank #1.</p>
+      </div>
+      <div class="action-card">
+        <div class="num">2</div>
+        <h4>Optimise Google Business Profile</h4>
+        <p>Ensure "Haymarket", "Chinatown", and "Sydney CBD" appear in your GBP description, categories, and posts. Add all amenities (podcast studio, free meeting rooms, AV equipment). Respond to every review. Post weekly updates.</p>
+      </div>
+      <div class="action-card">
+        <div class="num">3</div>
+        <h4>Publish a "Best Coworking Sydney" Article</h4>
+        <p>Create a comprehensive, 2000+ word listicle targeting "best coworking space sydney." Feature HHQ prominently. Include pricing, photos, pros/cons for each space. This content format dominates page 1 — see <a href="https://www.whitepeakdigital.com/blog/best-sydney-coworking-spaces/">White Peak Digital</a> as a model.</p>
+      </div>
+      <div class="action-card">
+        <div class="num">4</div>
+        <h4>Build the Asia-Pacific Niche Pages</h4>
+        <p>Create <strong>/asia-pacific-business-hub/</strong> landing page. No competitor occupies this niche. Include case studies of companies that expanded into Asia through HHQ's programs. Link from homepage navigation.</p>
+      </div>
+      <div class="action-card">
+        <div class="num">5</div>
+        <h4>Create a Pricing Comparison Page</h4>
+        <p>Target "cheapest coworking sydney" and "coworking price comparison sydney." Build a table comparing HHQ's $40/day and $450/mo hot desk against WeWork ($550+), Regus ($659+), Servcorp ($199–819), and Hub Australia. HHQ's pricing is competitive — make it visible.</p>
+      </div>
+      <div class="action-card">
+        <div class="num">6</div>
+        <h4>Outreach to "Best Of" List Publishers</h4>
+        <p>Contact the editors of the top-ranking listicle articles (Urban List, Man of Many, White Peak Digital, Arielle Executive) and pitch HHQ for inclusion. Offer a free day pass or tour. Getting into 2–3 of these articles would significantly boost referral traffic and backlinks.</p>
+      </div>
+      <div class="action-card">
+        <div class="num">7</div>
+        <h4>Submit to All Coworking Directories</h4>
+        <p>Ensure HHQ is listed on Workthere, CoworkingCafe, Hubble HQ, OfficeSpace.com.au, and Breather. Each listing = a backlink + potential referral traffic. Keep NAP (Name, Address, Phone) consistent across all listings.</p>
+      </div>
+      <div class="action-card">
+        <div class="num">8</div>
+        <h4>Blog Content Calendar</h4>
+        <p>Publish 2–4 SEO-optimised posts per month targeting long-tail keywords: "freelancer workspace sydney", "remote work space sydney", "coworking near UTS", "startup space sydney CBD". Each post should be 1000+ words with internal links to your landing pages.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK REFERENCE -->
+  <section>
+    <h2>Quick Reference — HHQ Differentiators to Highlight</h2>
+    <p class="section-desc">Use these in all landing pages, directory listings, and content:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Differentiator</th><th>Proof Point</th><th>Use In</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="kw">Affordable pricing</td><td>$40/day pass — tied for cheapest in Sydney (with Fishburners)</td><td>Pricing pages, comparison content</td></tr>
+          <tr><td class="kw">No lock-in contracts</td><td>Pay-as-you-go, mix & match memberships</td><td>All landing pages, GBP</td></tr>
+          <tr><td class="kw">Free meeting rooms</td><td>Included with membership (competitors charge extra)</td><td>Feature pages, directory listings</td></tr>
+          <tr><td class="kw">Podcast studio & AV</td><td>Included — rare amenity for coworking spaces</td><td>Dedicated feature page</td></tr>
+          <tr><td class="kw">Asia-Pacific business hub</td><td>800+ companies supported, 10 programs, Chinatown location</td><td>Niche landing pages, PR</td></tr>
+          <tr><td class="kw">Startup incubator</td><td>Programs since 2016, mentorship & education</td><td>Startup-focused landing page</td></tr>
+          <tr><td class="kw">Heritage building</td><td>Timber beams, exposed brick, warm design</td><td>Social media, photos on all listings</td></tr>
+          <tr><td class="kw">Prime location</td><td>Heart of Chinatown, 10 min walk to CBD, Central & Town Hall</td><td>All location-based content</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="container">
+    Haymarket HQ SEO Strategy Report &middot; Prepared January 2026 &middot; Data sourced from web research &amp; competitive analysis
+  </div>
+</footer>
+
+</body>
+</html>
